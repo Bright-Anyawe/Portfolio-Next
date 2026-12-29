@@ -53,6 +53,17 @@ export const experience = [
     ],
   },
   {
+    company: "Hedge Resource Centre (HRC)",
+    role: "Web and portal developer",
+    years: "2025 to present",
+    url: "https://www.hrcghana.com",
+    points: [
+      "Built and maintain the HRC website, with bookings and enquiries feeding its CRM, resource downloads, a newsletter and a blog.",
+      "Built the HRC Portal for its managers, consultants and clients: projects, task sheets, documents, invoices and Paystack payments.",
+      "Keep the three groups apart with role checks on the server, and record staff actions in an audit log.",
+    ],
+  },
+  {
     company: "Universal Phoenix Group (UPG)",
     role: "Frontend developer intern",
     years: "March to May 2024",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroName from "./components/HeroName";
+import LitText from "./components/LitText";
 import Reveal from "./components/Reveal";
 import PanShot from "./components/PanShot";
 import GeofenceDemo from "./components/GeofenceDemo";
@@ -67,6 +68,14 @@ export default function Home() {
         </div>
         <div className="relative aspect-[5/6] overflow-hidden sm:aspect-[4/3] lg:col-span-4 lg:aspect-auto">
           <Image src="/work/bright-anyawe.webp" alt="Bright Anyawe, arms folded, in a white shirt and dark tie" fill priority sizes="(min-width: 1024px) 34vw, 100vw" className="settle object-cover object-[50%_20%]" />
+        </div>
+      </section>
+
+      <section className="section" aria-label="What I do">
+        <div className="shell">
+          <LitText className="max-w-[24ch] text-[clamp(2rem,4.6vw,4.5rem)] font-bold leading-[1.12] tracking-[-0.025em] lg:max-w-none">
+            I build software for everyday Ghana: the ride across Accra, the morning sign-in at school, the fees paid a little at a time. I design it, write it, ship it and keep it running.
+          </LitText>
         </div>
       </section>
 
