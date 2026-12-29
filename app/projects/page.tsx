@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/app/components/Reveal";
 import PanShot from "@/app/components/PanShot";
+import CountUp from "@/app/components/CountUp";
 import { projects, type Project } from "@/app/data/work";
 
 const of = (kind: Project["kind"]) => projects.filter((p) => p.kind === kind);
@@ -21,7 +22,7 @@ export default function Projects() {
     <>
       <section className="bg-sky">
         <div className="shell grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-          <Reveal className="lg:col-span-8"><h1 className="h-page">Products and websites</h1></Reveal>
+          <Reveal className="lg:col-span-8"><h1 className="h-page"><CountUp to={projects.length} /> products and websites</h1></Reveal>
           <Reveal order={1} className="lg:col-span-4"><p className="lead">Work from Benbax Ventures, Optisware and my own bench. Most of it is live, so open it and try it.</p></Reveal>
         </div>
       </section>

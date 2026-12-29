@@ -3,16 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroName from "./components/HeroName";
 import LitText from "./components/LitText";
+import CountUp from "./components/CountUp";
 import Reveal from "./components/Reveal";
 import PanShot from "./components/PanShot";
 import GeofenceDemo from "./components/GeofenceDemo";
 import { contact, securityControls, SITE_URL } from "./data/site";
-import { bySlug } from "./data/work";
+import { bySlug, countOf, projects } from "./data/work";
 import { services } from "./data/services";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const benbax = bySlug("benbax-go");
+const hrc = bySlug("hrc");
+const hrcPortal = bySlug("hrc-portal");
 const clients = [
   { project: bySlug("dot-anne"), ratio: 5 / 4, className: "lg:col-span-7" },
   { project: bySlug("waterkings"), ratio: 8 / 9, className: "lg:col-span-5" },
@@ -76,6 +79,16 @@ export default function Home() {
           <LitText className="max-w-[24ch] text-[clamp(2rem,4.6vw,4.5rem)] font-bold leading-[1.12] tracking-[-0.025em] lg:max-w-none">
             I build software for everyday Ghana: the ride across Accra, the morning sign-in at school, the fees paid a little at a time. I design it, write it, ship it and keep it running.
           </LitText>
+          <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <p className="display lg:col-span-7">
+              <CountUp to={projects.length} className="text-[clamp(8rem,25vw,24rem)] leading-[0.78]" />
+              <span className="mt-6 block text-[clamp(2.1rem,4.6vw,4.5rem)]">projects built</span>
+            </p>
+            <Reveal className="lg:col-span-4 lg:col-start-9">
+              <p className="lead">{countOf("product")} products and business systems, {countOf("website")} websites, and {countOf("earlier")} earlier builds from when I was starting out.</p>
+              <Link href="/projects" className="btn-ink mt-7">See all {projects.length}</Link>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -154,6 +167,36 @@ export default function Home() {
             ))}
           </div>
           <Reveal className="mt-16"><Link href="/projects" className="btn-ink">See all projects</Link></Reveal>
+        </div>
+      </section>
+
+      <section className="section bg-sky" aria-labelledby="hrc">
+        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-7"><h2 id="hrc" className="h-section">HRC Ghana, website and portal</h2></Reveal>
+          <Reveal order={1} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="lead">Hedge Resource Centre trains and advises people and organisations. I built the site that brings clients in, and the portal they work in afterwards.</p>
+          </Reveal>
+          <Reveal className="lg:col-span-9">
+            <a href={hrc.live} target="_blank" rel="noopener noreferrer" className="block" aria-label="Open the HRC Ghana website">
+              <PanShot image={hrc.image!} ratio={16 / 10} sizes="(min-width: 1024px) 72vw, 100vw" />
+            </a>
+          </Reveal>
+          <Reveal order={1} className="mx-auto w-3/5 max-w-[300px] lg:col-span-3 lg:w-full lg:max-w-none lg:self-end">
+            <Image src="/work/hrc-phone.webp" alt="HRC Ghana website on a phone, headed Professional Development" width={780} height={1688} sizes="(min-width: 1024px) 24vw, 60vw" className="h-auto w-full" />
+          </Reveal>
+          <Reveal className="lg:col-span-5 lg:self-center">
+            <h3 className="h-item">The website</h3>
+            <p className="mt-3 text-lg">{hrc.summary}</p>
+            <h3 className="h-item mt-8">The portal</h3>
+            <p className="mt-3 text-lg">{hrcPortal.summary}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={hrc.live} target="_blank" rel="noopener noreferrer" className="btn-ink">Visit hrcghana.com</a>
+              <a href={hrcPortal.live} target="_blank" rel="noopener noreferrer" className="link">Open the portal</a>
+            </div>
+          </Reveal>
+          <Reveal order={1} className="lg:col-span-7">
+            <Image src="/work/hrc-portal.webp" alt="HRC Portal welcome page, with a sample project and its progress" width={1440} height={810} sizes="(min-width: 1024px) 56vw, 100vw" className="h-auto w-full" />
+          </Reveal>
         </div>
       </section>
 

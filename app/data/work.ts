@@ -106,7 +106,7 @@ export const projects: Project[] = [
     summary: "The corporate site of a Tema training and consulting centre, with bookings and enquiries feeding its CRM.",
     stack: "Next.js, HubSpot, Resend",
     live: "https://www.hrcghana.com",
-    image: shot("hrc", 750, "Hedge Resource Centre website home page"),
+    image: shot("hrc-home", 2080, "Hedge Resource Centre website home page, with its mission, vision and core values"),
   },
   {
     slug: "gerald",
@@ -162,5 +162,7 @@ export const projects: Project[] = [
   { slug: "store", title: "Tech Spark store", kind: "earlier", summary: "A shop with product pages, cart and sign-in.", stack: "React", live: "https://tech-spark-phi.vercel.app/", code: "https://github.com/Bright-Anyawe/trendy-cart-spark" },
   { slug: "phinance", title: "Phinance", kind: "earlier", summary: "A Figma design built in HTML and CSS for a Yottanet client.", stack: "HTML, CSS", live: "https://phinance-management-app.netlify.app/", code: "https://github.com/Bright-Anyawe/Figma_design" },
 ];
+
+export const countOf = (kind: Project["kind"]) => projects.filter((p) => p.kind === kind).length;
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
