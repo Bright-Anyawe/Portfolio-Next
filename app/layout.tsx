@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
@@ -9,7 +9,11 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://anyawe-optimize.vercel.app";
 
+export const viewport: Viewport = { themeColor: "#f5f9fb" };
+
 export const metadata: Metadata = {
+  applicationName: "Bright Anyawe",
+  appleWebApp: { title: "Bright Anyawe" },
   metadataBase: new URL(baseUrl),
   title: "Bright Anyawe | Full-stack developer and cybersecurity, Tema, Ghana",
   description:

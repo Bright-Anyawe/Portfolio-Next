@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { contact, moreNav, nav } from "@/app/data/site";
@@ -29,7 +30,8 @@ export default function Header() {
         Skip to content
       </a>
       <div className="shell flex h-[72px] items-center justify-between">
-        <Link href="/" className="text-xl font-extrabold tracking-tight [font-stretch:112%]">
+        <Link href="/" className="flex items-center gap-3 text-xl font-extrabold tracking-tight [font-stretch:112%]">
+          <Image src="/icons/logo-192.png" alt="" width={40} height={40} className="h-10 w-10" />
           Bright Anyawe
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
