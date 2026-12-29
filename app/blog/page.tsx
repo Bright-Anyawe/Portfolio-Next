@@ -2,6 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import Parser from 'rss-parser';
+import Reveal from '@/app/components/Reveal';
+
+export const revalidate = 3600;
 
 const postsDirectory = path.join(process.cwd(), 'posts');
 
@@ -20,7 +23,7 @@ function getLocalPosts() {
       source: 'local',
       link: `/blog/${slug}`,
     };
-  });
+  }).filter((post) => post.title);
 }
 
 async function getMediumPosts() {
@@ -47,41 +50,37 @@ export default async function BlogPage() {
   const allPosts = [...localPosts, ...mediumPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <main className="max-w-3xl mx-auto py-10 px-4 bg-white dark:bg-gray-900 min-h-screen">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900 dark:text-white">Blog</h1>
-      {mediumResult.error && (
-        <div className="mb-6 p-4 rounded bg-yellow-100 border border-yellow-300 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 dark:border-yellow-700 flex items-center justify-between">
-          <span>
-            Unable to load Medium posts right now. You can still read my articles on{' '}
-            <a
-              href="https://medium.com/@brightanyawe5"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold text-blue-700 dark:text-blue-300"
-            >
-              Medium
-            </a>.
-          </span>
+    <>
+      <section className="bg-sky">
+        <div className="shell grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+          <Reveal className="lg:col-span-8"><h1 className="h-page">Writing</h1></Reveal>
+          <Reveal order={1} className="lg:col-span-4">
+            <p className="lead">Stories and lessons about people, work and character. I publish on <a href="https://medium.com/@brightanyawe5" target="_blank" rel="noopener noreferrer" className="link">Medium</a>.</p>
+          </Reveal>
         </div>
-      )}
-      <div className="grid gap-6">
-        {allPosts.map((post) => (
-          <div key={post.slug} className="rounded-lg border border-gray-200 bg-white dark:bg-gray-800 shadow p-6 hover:shadow-lg transition">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
-                <a href={post.link} target={post.source === 'medium' ? '_blank' : undefined} rel={post.source === 'medium' ? 'noopener noreferrer' : undefined} className="hover:underline text-blue-700 dark:text-blue-400">
-                  {post.title}
-                </a>
-              </h2>
-              {post.source === 'medium' && (
-                <span className="ml-2 px-2 py-1 text-xs bg-yellow-400 text-black rounded">Medium</span>
-              )}
-            </div>
-            <p className="text-gray-700 dark:text-gray-300 mb-2">{post.description}</p>
-            <div className="text-sm text-gray-500 dark:text-gray-400">{new Date(post.date).toLocaleDateString()}</div>
-          </div>
-        ))}
-      </div>
-    </main>
+      </section>
+      <section className="section" aria-label="Articles">
+        <div className="shell">
+          {allPosts.length === 0 && (
+            <p className="lead">{mediumResult.error ? 'Medium is not answering right now.' : 'No articles yet.'} You can also read <a href="/engineering-notes" className="link">my engineering notes</a>.</p>
+          )}
+          <ul className="space-y-14">
+            {allPosts.map((post) => (
+              <li key={post.slug}>
+                <Reveal className="grid gap-3 lg:grid-cols-12 lg:gap-8">
+                  <h2 className="h-item lg:col-span-5">
+                    <a href={post.link} target={post.source === 'medium' ? '_blank' : undefined} rel={post.source === 'medium' ? 'noopener noreferrer' : undefined} className="decoration-2 underline-offset-4 hover:underline">{post.title}</a>
+                  </h2>
+                  <div className="lg:col-span-7">
+                    <p className="line-clamp-3 max-w-[64ch] text-lg">{post.description}</p>
+                    <p className="mt-2 font-semibold">{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

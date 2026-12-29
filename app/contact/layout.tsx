@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Anyawe Bright | Optisware — Hire a Software Developer",
-  description:
-    "Get in touch with Anyawe Bright (Anya / Bright) for software development projects. Optisware offers optimized web solutions from Tema, Ghana. Available for remote work.",
-  openGraph: {
-    title: "Contact Anyawe Bright | Optisware",
-    description:
-      "Hire Anyawe Bright for software development. Optimized web solutions with Next.js, React, and PostgreSQL.",
-  },
+  title: "Contact Bright Anyawe | Hire a developer in Tema, Ghana",
+  description: "Message Bright Anyawe on WhatsApp or by email about a website, app, business system or security review.",
+  alternates: { canonical: "/contact" },
+  openGraph: { title: "Contact Bright Anyawe | Hire a developer in Tema, Ghana", description: "Message Bright Anyawe on WhatsApp or by email about a website, app, business system or security review.", images: "/assets/optimize.jpeg" },
 };
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

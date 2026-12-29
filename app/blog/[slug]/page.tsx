@@ -22,14 +22,17 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   }
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents);
+  if (!data.title) {
+    notFound();
+  }
   const processedContent = await remark().use(html).process(content);
   const contentHtml = processedContent.toString();
 
   return (
-    <main style={{ padding: 32 }}>
-      <h1>{data.title}</h1>
-      <p><em>{data.date}</em></p>
-      <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
-    </main>
+    <article className="shell py-16 lg:py-24">
+      <h1 className="h-section">{data.title}</h1>
+      <p className="mt-4 font-semibold">{data.date}</p>
+      <div className="prose-post mt-10" dangerouslySetInnerHTML={{ __html: contentHtml }} />
+    </article>
   );
 }

@@ -8,7 +8,7 @@ type ProviderName = "gemini" | "groq" | "fallback";
 // Simple keyword search in portfolio data
 function searchPortfolio(data: any, query: string): string {
   const q = query.toLowerCase();
-  let context = [];
+  const context: string[] = [];
   // About
   if (data.about && q.match(/about|yourself|who are you|name|background/)) {
     context.push(`About: ${data.about}`);
@@ -32,8 +32,12 @@ function searchPortfolio(data: any, query: string): string {
     );
   }
   // Projects
-  if (data.projects && q.match(/project|build|app|site|portfolio|cv|todo|church|e-commerce/)) {
+  if (data.projects && q.match(/project|build|app|site|portfolio|benbax|geoattend|optisware|school|ride/)) {
     context.push("Projects: " + data.projects.join(", "));
+  }
+  // Security
+  if (data.security && q.match(/secur|cyber|hack|protect|safe|certif/)) {
+    context.push("Cybersecurity: " + data.security.join(" "));
   }
   // If nothing matched, give a general intro
   if (context.length === 0 && data.about) {
@@ -78,7 +82,7 @@ function buildFallbackReply(userMessage: string, context: string) {
   const q = userMessage.toLowerCase();
 
   if (q.match(/contact|email|whatsapp|phone|call|reach/)) {
-    return `You can contact Anyawe Bright via email at anyawe.work@gmail.com or WhatsApp at +233 059 417 2522.`;
+    return `You can contact Anyawe Bright via email at anyawe.work@gmail.com or WhatsApp at +233 59 417 2522.`;
   }
 
   if (q.match(/service|offer|pricing|quote/)) {
@@ -90,12 +94,13 @@ function buildFallbackReply(userMessage: string, context: string) {
       "- Video Editing (promo videos, social media content, motion graphics)",
       "- Social Media (content strategy, community management, analytics, paid ads)",
       "- Digital Marketing (SEO, PPC, email marketing, analytics/reporting)",
+      "- Cybersecurity (website and app security reviews and fixes)",
     ].join("\n");
   }
 
   // If we have relevant portfolio context, return it instead of a generic message.
   if (context && context.trim()) {
-    return `${context}\n\n(Offline mode: AI is temporarily unavailable, but I can still answer using the portfolio info above.)`;
+    return `${context}`;
   }
 
   return "AI is temporarily unavailable. Ask about Anyawe Bright’s experience, projects, services, or how to contact him.";

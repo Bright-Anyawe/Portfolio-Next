@@ -1,6 +1,6 @@
 // WhatsApp utility functions for quote requests
 
-export const WHATSAPP_NUMBER = "2330594172522";
+export const WHATSAPP_NUMBER = "233594172522";
 
 export interface QuoteRequest {
   service: string;

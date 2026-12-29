@@ -1,56 +1,99 @@
 {
-  "about": "Anyawe Bright is a passionate front-end developer, blog writer, graphic designer, and more incline in backend with  SQL, PostgreSQL, Prisma ORM based in Ghana, dedicated to continuously improving skills through study and practical application. Loves solving real-world problems with code.",
+  "about": "Bright Anyawe (also Anyawe Bright) is a full-stack developer and cybersecurity practitioner in Tema, Ghana. He founded Optisware (https://www.optisware.com), a software company that builds websites, apps and business systems and trains developers. He is CTO and IT Manager at Benbax Ventures, where he builds the Benbax Go ride-hailing and delivery platform.",
   "education": [
     {
-      "institution": "High School Graduate",
-      "degree": "Expert in IT",
-      "years": "2021 - 2023",
-      "description": "Focused on Network, Security, Excel, database principles, algorithms, and data structures. Completed a final year project on CSS and HTML Landing page."
+      "institution": "Coursera",
+      "degree": "Google Cybersecurity Professional Certificate",
+      "years": "In progress",
+      "description": "Networks, Linux and SQL, threats and vulnerabilities, detection and response, and Python for security tasks."
     },
     {
-      "institution": "Online Course Platform-The Odin Project",
-      "degree": "Advanced Frontend Development",
-      "years": "2023-present",
-      "description": "Acquired knowledge and skill in Javascript, React, Next.js, state management, and modern CSS frameworks like Tailwind."
+      "institution": "The Odin Project",
+      "degree": "Full-stack web development",
+      "years": "2023 to present",
+      "description": "JavaScript, React, Next.js, testing and state management, learned by building."
+    },
+    {
+      "institution": "Senior high school",
+      "degree": "Information technology",
+      "years": "2021 to 2023",
+      "description": "Networks, security, databases, algorithms and data structures."
     }
   ],
   "experience": [
     {
+      "company": "Benbax Ventures",
+      "role": "CTO and IT Manager",
+      "years": "2026 to present",
+      "description": [
+        "Build Benbax Go, a ride-hailing and delivery platform: customer app, driver and rider app, operations dashboard and API.",
+        "Took the driver app to Google Play and hardened sign-in, payments and access control across the platform.",
+        "Designed and built the company website, and run its IT."
+      ]
+    },
+    {
+      "company": "Optisware",
+      "role": "Founder and developer",
+      "years": "2025 to present",
+      "description": [
+        "Build and run GeoAttend, a geofenced staff attendance product for schools and institutions.",
+        "Deliver websites, web apps and internal systems for schools, shops, a lodge and a training centre.",
+        "Teach the AI-Powered Full-Stack Developer course."
+      ]
+    },
+    {
+      "company": "Universal Phoenix Group (UPG)",
+      "role": "Frontend developer intern",
+      "years": "March to May 2024",
+      "description": [
+        "Built an AI chatbot and a responsive carousel for the IndE-Book site.",
+        "Rebuilt the notification component and a roadmap that updates in real time."
+      ]
+    },
+    {
       "company": "Yottanet Technologies",
-      "role": "Frontend Freelancer",
-      "years": "June, 2023 - October, 2023",
+      "role": "Freelance frontend developer",
+      "years": "June to October 2023",
       "description": [
-        "Developed and transformed Figma designs into responsive and functional user interfaces using React, Tailwind, and CSS3.",
-        "Integrated third-party APIs and managed application state effectively.",
-        "Built projects like Todo List apps, Website builder, E-commerce sites, and CV Builders."
-      ]
-    },
-    {
-      "company": "Internship For Universal Phoenix Group(UPG)",
-      "role": "Frontend Developer",
-      "years": "March, 2024 - May, 2024",
-      "description": [
-        "Improved old toast component into modern responsive and animated notification.",
-        "Implemented a function that allows users to update the Roadmap and reflect in real-time."
-      ]
-    },
-    {
-      "company": "Personal Projects",
-      "role": "Developer",
-      "years": "Ongoing",
-      "description": [
-        "Continuously building projects to explore new technologies and refine skills.",
-        "Built projects like Todo List apps, Church Website, Website builder prototype, E-commerce sites, and CV Builder."
+        "Turned Figma designs into responsive React and Tailwind interfaces for clients.",
+        "Connected third-party APIs and managed application state."
       ]
     }
   ],
   "projects": [
-    "Todo List apps",
-    "Church Website",
-    "Website builder prototype",
-    "Rising Soul School website (https://rising-soul.vercel.app/)",
-    "B-K Numbers platform (https://b-k-numbers.vercel.app/)",
-    "E-commerce sites",
-    "CV Builder"
+    "Benbax Go: Ride-hailing and delivery for Ghana: a customer app, a driver and rider app, a live operations dashboard and the API behind them. (https://play.google.com/store/apps/details?id=com.benbax.driver)",
+    "GeoAttend: Staff attendance that checks the phone is at the workplace. GPS, QR and photo sign-in, leave requests, payroll hours and manager reports. (https://www.optisware.com/download)",
+    "HRC Portal: A portal for a consulting centre's managers, consultants and clients, with strict separation between the three and a full audit log. (https://hrc-portal-six.vercel.app)",
+    "SchoolPay: School fees for Manye Foundation School: termly fees, part payments, numbered receipts and collection reports.",
+    "SpendWise Auto: An installable expense tracker that logs spending offline, syncs later and warns before a budget runs out. (https://spendwiseauto.vercel.app)",
+    "B-K Numbers: Virtual phone numbers with accounts, a wallet, orders and an admin dashboard. (https://b-k-numbers.vercel.app/)",
+    "QuizGuard Pro: Create quizzes, share them and take them online. (https://quizguard-pro.vercel.app/)",
+    "Dot Anne Home Lodge: A lodge in Golf Estate, Tema. The site turns Google searches into calls and WhatsApp bookings. (https://www.dotannehomes.com)",
+    "WaterKingsTech: A phone and laptop shop in Accra. Search, filters, swaps and repairs, with every buy button opening WhatsApp. (https://www.waterkingstech.com)",
+    "Golden Treasures School: An international school in Community 1, Tema, with admissions, news and an editor the staff can use. (https://gtis-bay.vercel.app)",
+    "Hedge Resource Centre: The corporate site of a Tema training and consulting centre, with bookings and enquiries feeding its CRM. (https://www.hrcghana.com)",
+    "Gerald Photo & Video: A wedding and quinceañera photography studio, with galleries, films and availability requests. (https://www.geraldphotovideo.com)",
+    "JohnAB Technologies: A digital and AI services company, with its services, portfolio and bookings. (https://www.johnabtechnologieslimited.com)",
+    "Debate Innovation: A Ghanaian youth debate and leadership non-profit. (https://debate-innovation.vercel.app)",
+    "Benbax Ventures: The company site for a group working in software, recruitment, restaurants and transport. (https://www.benbaxco.com/)",
+    "Optisware: My own company's site, with a project planner and an assistant that answers without an API key. (https://www.optisware.com)",
+    "Rising Soul School: School site with clear routes to admissions, staff and contact. (https://rising-soul.vercel.app/)",
+    "Golf Estate Assembly: Church of Pentecost assembly site with content management. (https://golf-estate-assembly.vercel.app/)",
+    "Devato Computing Institute: Browse and enrol in computing courses. (https://devato-computing-training-institue.vercel.app/)",
+    "Clinic health records: A light patient record system for a clinic. (https://akorabo-l-6kmyiauh6-bright-anyawes-projects.vercel.app/)",
+    "IndE-Book: E-book site from my UPG internship, with an AI chatbot. (https://inde-book.vercel.app/)",
+    "Tech Spark store: A shop with product pages, cart and sign-in. (https://tech-spark-phi.vercel.app/)",
+    "Phinance: A Figma design built in HTML and CSS for a Yottanet client. (https://phinance-management-app.netlify.app/)"
+  ],
+  "security": [
+    "Sign-in and sessions (Benbax Go): Google sign-in accepts only tokens issued to our own apps. Refresh tokens rotate and are checked against a live session, so signing out or resetting a password ends every stolen session. Reset codes are hashed and expire after five wrong guesses.",
+    "Keeping customers apart (GeoAttend): Each school's records are isolated with PostgreSQL row-level security. A bug in one query cannot show one institution another's staff.",
+    "Money that adds up (Benbax Go and SchoolPay): Wallet top-ups and withdrawals run under row locks, so two requests cannot spend the same balance. Payment calls carry idempotency keys, and reversals are recorded, never deleted.",
+    "Being where you say you are (GeoAttend): The server measures the distance to the workplace itself and refuses a sign-in outside the radius. A photo at sign-in ties the phone to the person, and photos are deleted after 90 days.",
+    "Who may do what (Benbax Go and HRC Portal): Roles are checked on the server for every request. Drivers can act only on trips they hold, clients see only their own projects, and staff decisions land in an audit log.",
+    "Application security: Authentication and session design, Role-based access control, Reviewing my own APIs for holes, Input validation with Zod, Rate limiting and security headers, Secrets management.",
+    "Data and privacy: PostgreSQL row-level security, Password hashing with bcrypt, Signed and rotating tokens, Audit logs, Data minimisation and retention.",
+    "Analyst foundations: Network security basics, Linux command line, SQL for investigations, Threats and vulnerabilities, including DDoS, Detection and incident response, Multi-factor authentication.",
+    "He is completing the Google Cybersecurity Professional Certificate and makes the Cyber Security Journey video series."
   ]
 }

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services | Anyawe Bright — Optisware Software Development & Web Solutions",
-  description:
-    "Professional services by Anyawe Bright (Optisware): web development, mobile apps, graphic design, video editing, social media, digital marketing, and AI content creation. Optimized for performance.",
-  openGraph: {
-    title: "Services | Anyawe Bright — Optisware",
-    description:
-      "Web development, mobile apps, graphic design, video editing, AI content creation & digital marketing by Anyawe Bright from Tema, Ghana.",
-  },
+  title: "Services and prices | Bright Anyawe, Optisware",
+  description: "Web development, mobile apps, design, video, marketing and cybersecurity from Bright Anyawe in Tema, Ghana, with prices.",
+  alternates: { canonical: "/services" },
+  openGraph: { title: "Services and prices | Bright Anyawe, Optisware", description: "Web development, mobile apps, design, video, marketing and cybersecurity from Bright Anyawe in Tema, Ghana, with prices.", images: "/assets/optimize.jpeg" },
 };
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {

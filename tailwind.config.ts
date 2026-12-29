@@ -1,30 +1,22 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
-      animation: {
-        'spin-slow': 'spin 10s linear infinite',
-      },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        paper: "var(--paper)",
+        sky: "var(--sky)",
+        "sky-deep": "var(--sky-deep)",
+        ink: "var(--ink)",
+        "ink-soft": "var(--ink-soft)",
+        sun: "var(--sun)",
       },
+      fontFamily: { sans: ["var(--font-archivo)", "system-ui", "sans-serif"] },
     },
   },
   plugins: [],
-  future: {
-    hoverOnlyWhenSupported: true,
-  },
-  corePlugins: {
-    preflight: true,
-  },
+  future: { hoverOnlyWhenSupported: true },
 };
 
 export default config;

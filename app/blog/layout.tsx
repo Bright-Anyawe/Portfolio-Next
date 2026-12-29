@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog | Anyawe Bright — Software Development Articles",
-  description:
-    "Blog posts and articles by Anyawe Bright (Bright Anyawe / Optisware). Covering software development, web optimization, Next.js, React, and modern web technologies.",
-  openGraph: {
-    title: "Blog | Anyawe Bright — Software Developer",
-    description:
-      "Software development articles by Anyawe Bright. Web development insights, tutorials, and modern tech topics.",
-  },
+  title: "Writing | Bright Anyawe",
+  description: "Stories and lessons by Bright Anyawe about people, work and character.",
+  alternates: { canonical: "/blog" },
+  openGraph: { title: "Writing | Bright Anyawe", description: "Stories and lessons by Bright Anyawe about people, work and character.", images: "/assets/optimize.jpeg" },
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
