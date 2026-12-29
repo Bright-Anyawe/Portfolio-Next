@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { contact, moreNav, nav } from "@/app/data/site";
 
 export default function Header() {
@@ -52,24 +51,19 @@ export default function Header() {
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-sun lg:hidden"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8, transition: { duration: 0.14 } }}
-            transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+            className="menu-in fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-sun lg:hidden"
           >
             <nav aria-label="Mobile" className="shell flex min-h-full flex-col justify-between gap-10 py-8">
               <ul>
                 {nav.map((item, i) => (
-                  <motion.li key={item.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.3 }}>
+                  <li key={item.href} className="rise" style={{ animationDelay: `${40 * i}ms` }}>
                     <Link href={item.href} aria-current={current(item.href)} className="display block py-2 text-5xl aria-[current=page]:underline">
                       {item.label}
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
               <div className="space-y-5">
@@ -83,9 +77,8 @@ export default function Header() {
                 <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-ink w-full">Message on WhatsApp</a>
               </div>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

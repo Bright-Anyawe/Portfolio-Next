@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contact, moreNav, nav } from "@/app/data/site";
 import Reveal from "./Reveal";
+import WhenNear from "./effects/WhenNear";
 
 const links = [
   { href: contact.github, label: "GitHub" },
@@ -11,8 +12,9 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="shell pb-8 pt-20 lg:pt-32">
+    <footer className="relative overflow-hidden bg-ink text-white">
+      <WhenNear effect="fluid" desktopOnly className="pointer-events-none absolute inset-0" />
+      <div className="shell relative pb-8 pt-20 lg:pt-32">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <h2 className="h-section">Tell me what you need built</h2>

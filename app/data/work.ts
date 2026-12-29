@@ -36,7 +36,7 @@ export const projects: Project[] = [
     kind: "product",
     summary: "A portal for a consulting centre's managers, consultants and clients, with strict separation between the three and a full audit log.",
     stack: "Next.js, Prisma, PostgreSQL",
-    live: "https://hrc-portal-six.vercel.app",
+    live: "https://portal.hrcghana.com",
     code: "https://github.com/Bright-Anyawe/hrc-portal",
   },
   {

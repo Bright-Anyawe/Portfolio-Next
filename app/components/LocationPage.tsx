@@ -24,7 +24,7 @@ export default function LocationPage({ place, slug, intro }: { place: string; sl
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="bg-sky">
         <div className="shell py-16 lg:py-24">
-          <Reveal>
+          <Reveal now>
             <h1 className="h-page">A developer in {place}</h1>
             <p className="lead mt-7 max-w-[46ch]">{intro}</p>
             <div className="mt-9 flex flex-wrap gap-3">

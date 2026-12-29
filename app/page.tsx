@@ -4,10 +4,14 @@ import Link from "next/link";
 import HeroName from "./components/HeroName";
 import LitText from "./components/LitText";
 import CountUp from "./components/CountUp";
+import Marquee from "./components/effects/Marquee";
+import Spotlight from "./components/effects/Spotlight";
+import Tilt from "./components/effects/Tilt";
+import WhenNear from "./components/effects/WhenNear";
 import Reveal from "./components/Reveal";
 import PanShot from "./components/PanShot";
 import GeofenceDemo from "./components/GeofenceDemo";
-import { contact, securityControls, SITE_URL } from "./data/site";
+import { contact, education, securityControls, SITE_URL } from "./data/site";
 import { bySlug, countOf, projects } from "./data/work";
 import { services } from "./data/services";
 
@@ -21,6 +25,11 @@ const clients = [
   { project: bySlug("waterkings"), ratio: 8 / 9, className: "lg:col-span-5" },
   { project: bySlug("golden-treasures"), ratio: 16 / 9, className: "lg:col-span-5" },
   { project: bySlug("gerald"), ratio: 16 / 10, className: "lg:col-span-7" },
+];
+
+const names = [
+  ["Benbax Go", "Hedge Resource Centre", "Dot Anne Home Lodge", "GeoAttend", "WaterKingsTech"],
+  ["Golden Treasures", "Gerald Photo & Video", "JohnAB Technologies", "Debate Innovation", "SchoolPay"],
 ];
 
 const personSchema = {
@@ -101,8 +110,9 @@ export default function Home() {
             <p className="lead">{benbax.summary}</p>
           </Reveal>
           <Reveal className="lg:col-span-8">
-            <div className="overflow-hidden">
+            <div className="relative overflow-hidden">
               <Image src={benbax.image!.src} alt={benbax.image!.alt} width={1080} height={608} sizes="(min-width: 1024px) 64vw, 100vw" className="h-auto w-full" />
+              <WhenNear effect="lens" src={benbax.image!.src} className="absolute inset-0" />
             </div>
           </Reveal>
           <Reveal order={1} className="mx-auto w-3/4 max-w-[330px] lg:col-span-4 lg:w-full">
@@ -148,7 +158,8 @@ export default function Home() {
       </section>
 
       <section className="section" aria-labelledby="clients">
-        <div className="shell">
+        <Marquee label="Built for" rows={names} />
+        <div className="shell mt-20 lg:mt-32">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7"><h2 id="clients" className="h-section">Websites that start conversations</h2></Reveal>
             <Reveal order={1} className="lg:col-span-4 lg:col-start-9">
@@ -159,7 +170,7 @@ export default function Home() {
             {clients.map(({ project, ratio, className }) => (
               <Reveal key={project.slug} className={className}>
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="group block">
-                  <PanShot image={project.image!} ratio={ratio} sizes="(min-width: 1024px) 55vw, 100vw" />
+                  <Tilt><PanShot image={project.image!} ratio={ratio} sizes="(min-width: 1024px) 55vw, 100vw" /></Tilt>
                   <h3 className="h-item mt-5 decoration-2 underline-offset-4 group-hover:underline">{project.title}</h3>
                   <p className="mt-2 max-w-[52ch]">{project.summary}</p>
                 </a>
@@ -201,35 +212,35 @@ export default function Home() {
       </section>
 
       <section className="section bg-ink text-white" aria-labelledby="security">
-        <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-6">
               <Reveal><h2 id="security" className="h-section">I build it, then I try to break in</h2></Reveal>
               <Reveal order={1}>
-                <p className="lead mt-7 max-w-[38ch]">Security is my second discipline. I review my own systems the way an attacker would, and I teach what I learn on video.</p>
+                <p className="lead mt-7 max-w-[40ch]">Security is my second discipline. I hold the Google Cybersecurity Certificate, I review my own systems the way an attacker would, and I teach what I learn on video.</p>
               </Reveal>
-              <Reveal order={2} className="mt-9 max-w-[420px]">
-                <Image src="/work/cyber-journey.webp" alt="Title card of Day 20 of Bright's Cyber Security Journey: DDoS attack explained" width={1080} height={1080} sizes="420px" className="h-auto w-full" />
+              <Reveal order={2} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link href="/security" className="btn-sun">See my security work</Link>
+                <a href={education[0].url} target="_blank" rel="noopener noreferrer" className="link">Verify the certificate</a>
               </Reveal>
             </div>
+            <WhenNear effect="ascii" className="mx-auto min-h-[calc(min(100vw,560px)+12px)] w-full max-w-[560px] lg:col-span-6" />
           </div>
-          <ul className="space-y-4 lg:col-span-6 lg:col-start-7">
+          <Spotlight className="mt-16 grid gap-4 md:grid-cols-2 lg:mt-20">
             {securityControls.slice(0, 4).map((c) => (
-              <li key={c.title}>
-                <Reveal className="bg-ink-soft p-6 md:p-9">
-                  <h3 className="h-item">{c.title}</h3>
-                  <p className="mt-3 text-lg">{c.body}</p>
-                  <p className="mt-4 font-semibold text-sun">In {c.product}</p>
-                </Reveal>
+              <li key={c.title} className="spot-card p-6 md:p-9">
+                <h3 className="h-item">{c.title}</h3>
+                <p className="mt-3 text-lg">{c.body}</p>
+                <p className="mt-4 font-semibold text-sun">In {c.product}</p>
               </li>
             ))}
-            <li className="pt-6"><Reveal><Link href="/security" className="btn-sun">See my security work</Link></Reveal></li>
-          </ul>
+          </Spotlight>
         </div>
       </section>
 
-      <section className="section bg-sky" aria-labelledby="optisware">
-        <div className="shell">
+      <section className="section relative overflow-hidden bg-sky" aria-labelledby="optisware">
+        <div aria-hidden className="mesh"><i /><i /><i /><i /></div>
+        <div className="shell relative">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-8">
               <PanShot image={bySlug("optisware-web").image!} ratio={16 / 9} sizes="(min-width: 1024px) 64vw, 100vw" />

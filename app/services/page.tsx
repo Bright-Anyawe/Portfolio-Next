@@ -9,8 +9,8 @@ export default function Services() {
     <>
       <section className="bg-sky">
         <div className="shell grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-          <Reveal className="lg:col-span-8"><h1 className="h-page">What I can do for you</h1></Reveal>
-          <Reveal order={1} className="lg:col-span-4"><p className="lead">Software first, with the design and marketing to launch it. Delivered through Optisware.</p></Reveal>
+          <Reveal now className="lg:col-span-8"><h1 className="h-page">What I can do for you</h1></Reveal>
+          <Reveal now order={1} className="lg:col-span-4"><p className="lead">Software first, with the design and marketing to launch it. Delivered through Optisware.</p></Reveal>
         </div>
       </section>
       <section className="section" aria-label="Services">

@@ -99,7 +99,7 @@ function run(h1: HTMLHeadingElement, canvas: HTMLCanvasElement, ctx: CanvasRende
       pen.restore();
     });
 
-    const gap = Math.min(4.5, Math.max(2, size / 42));
+    const gap = Math.min(4.5, Math.max(2.5, size / 42));
     const pixels = pen.getImageData(0, 0, width, height).data;
     const points: number[] = [];
     for (let py = gap / 2; py < height; py += gap)

@@ -89,20 +89,23 @@ export const education = [
   {
     title: "Google Cybersecurity Professional Certificate",
     place: "Coursera",
-    years: "In progress",
-    detail: "Networks, Linux and SQL, threats and vulnerabilities, detection and response, and Python for security tasks.",
+    years: "Completed November 2026",
+    detail: "Nine courses: networks, Linux and SQL, threats and vulnerabilities, detection and response, SIEM tools, intrusion detection, and Python for security tasks.",
+    url: "https://coursera.org/verify/professional-cert/54E9ZIUGP5T0",
   },
   {
     title: "Full-stack web development",
     place: "The Odin Project",
     years: "2023 to present",
     detail: "JavaScript, React, Next.js, testing and state management, learned by building.",
+    url: "",
   },
   {
     title: "Information technology",
     place: "Senior high school",
     years: "2021 to 2023",
     detail: "Networks, security, databases, algorithms and data structures.",
+    url: "",
   },
 ] as const;
 
@@ -146,7 +149,7 @@ export const securitySkills = [
   },
   {
     title: "Analyst foundations",
-    items: ["Network security basics", "Linux command line", "SQL for investigations", "Threats and vulnerabilities, including DDoS", "Detection and incident response", "Multi-factor authentication"],
+    items: ["Network security basics", "Linux command line", "SQL for investigations", "Threats and vulnerabilities, including DDoS", "Detection and incident response", "SIEM and intrusion detection tools", "Python for security tasks", "Multi-factor authentication"],
   },
 ] as const;
 

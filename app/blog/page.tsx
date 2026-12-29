@@ -53,8 +53,8 @@ export default async function BlogPage() {
     <>
       <section className="bg-sky">
         <div className="shell grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-          <Reveal className="lg:col-span-8"><h1 className="h-page">Writing</h1></Reveal>
-          <Reveal order={1} className="lg:col-span-4">
+          <Reveal now className="lg:col-span-8"><h1 className="h-page">Writing</h1></Reveal>
+          <Reveal now order={1} className="lg:col-span-4">
             <p className="lead">Stories and lessons about people, work and character. I publish on <a href="https://medium.com/@brightanyawe5" target="_blank" rel="noopener noreferrer" className="link">Medium</a>.</p>
           </Reveal>
         </div>

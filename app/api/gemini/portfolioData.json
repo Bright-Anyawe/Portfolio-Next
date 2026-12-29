@@ -4,8 +4,8 @@
     {
       "institution": "Coursera",
       "degree": "Google Cybersecurity Professional Certificate",
-      "years": "In progress",
-      "description": "Networks, Linux and SQL, threats and vulnerabilities, detection and response, and Python for security tasks."
+      "years": "Completed November 2026",
+      "description": "Nine courses: networks, Linux and SQL, threats and vulnerabilities, detection and response, SIEM tools, intrusion detection, and Python for security tasks. Verify: https://coursera.org/verify/professional-cert/54E9ZIUGP5T0"
     },
     {
       "institution": "The Odin Project",
@@ -73,7 +73,7 @@
   "projects": [
     "Benbax Go: Ride-hailing and delivery for Ghana: a customer app, a driver and rider app, a live operations dashboard and the API behind them. (https://play.google.com/store/apps/details?id=com.benbax.driver)",
     "GeoAttend: Staff attendance that checks the phone is at the workplace. GPS, QR and photo sign-in, leave requests, payroll hours and manager reports. (https://www.optisware.com/download)",
-    "HRC Portal: A portal for a consulting centre's managers, consultants and clients, with strict separation between the three and a full audit log. (https://hrc-portal-six.vercel.app)",
+    "HRC Portal: A portal for a consulting centre's managers, consultants and clients, with strict separation between the three and a full audit log. (https://portal.hrcghana.com)",
     "SchoolPay: School fees for Manye Foundation School: termly fees, part payments, numbered receipts and collection reports.",
     "SpendWise Auto: An installable expense tracker that logs spending offline, syncs later and warns before a budget runs out. (https://spendwiseauto.vercel.app)",
     "B-K Numbers: Virtual phone numbers with accounts, a wallet, orders and an admin dashboard. (https://b-k-numbers.vercel.app/)",
@@ -103,7 +103,7 @@
     "Who may do what (Benbax Go and HRC Portal): Roles are checked on the server for every request. Drivers can act only on trips they hold, clients see only their own projects, and staff decisions land in an audit log.",
     "Application security: Authentication and session design, Role-based access control, Reviewing my own APIs for holes, Input validation with Zod, Rate limiting and security headers, Secrets management.",
     "Data and privacy: PostgreSQL row-level security, Password hashing with bcrypt, Signed and rotating tokens, Audit logs, Data minimisation and retention.",
-    "Analyst foundations: Network security basics, Linux command line, SQL for investigations, Threats and vulnerabilities, including DDoS, Detection and incident response, Multi-factor authentication.",
-    "He is completing the Google Cybersecurity Professional Certificate and makes the Cyber Security Journey video series."
+    "Analyst foundations: Network security basics, Linux command line, SQL for investigations, Threats and vulnerabilities, including DDoS, Detection and incident response, SIEM and intrusion detection tools, Python for security tasks, Multi-factor authentication.",
+    "He completed the Google Cybersecurity Professional Certificate in November 2026 (verify: https://coursera.org/verify/professional-cert/54E9ZIUGP5T0) and makes the Cyber Security Journey video series."
   ]
 }

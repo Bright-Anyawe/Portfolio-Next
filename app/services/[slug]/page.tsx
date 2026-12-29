@@ -27,7 +27,7 @@ export default function ServicePage({ params }: Props) {
     <>
       <section className="bg-sky">
         <div className="shell py-16 lg:py-24">
-          <Reveal>
+          <Reveal now>
             <h1 className="h-page">{service.title}</h1>
             <p className="lead mt-7 max-w-[44ch]">{service.intro}</p>
             <a href={generateWhatsAppQuoteURL({ service: service.quoteName })} target="_blank" rel="noopener noreferrer" className="btn-ink mt-9">Ask for a quote on WhatsApp</a>

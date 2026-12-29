@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { animate } from "framer-motion";
+import { onceSeen, wantsStill } from "./effects/screen";
+
+const DURATION = 1600;
 
 /** Counts from zero to `to` the first time it is seen. The real number is in the HTML, so it never depends on the script. */
 export default function CountUp({ to, className = "" }: { to: number; className?: string }) {
@@ -8,22 +10,21 @@ export default function CountUp({ to, className = "" }: { to: number; className?
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let counting: ReturnType<typeof animate> | undefined;
+    if (!el || wantsStill()) return;
+    let id = 0;
     el.textContent = "0";
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      seen.disconnect();
-      counting = animate(0, to, {
-        duration: 1.6,
-        ease: [0.16, 1, 0.3, 1],
-        onUpdate: (v) => { el.textContent = String(Math.round(v)); },
-      });
-    }, { threshold: 0.5 });
-    seen.observe(el);
+    const forget = onceSeen(el, () => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / DURATION));
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 4))));
+        if (t < 1) id = requestAnimationFrame(tick);
+      };
+      id = requestAnimationFrame(tick);
+    });
     return () => {
-      seen.disconnect();
-      counting?.stop();
+      forget();
+      cancelAnimationFrame(id);
       el.textContent = String(to);
     };
   }, [to]);

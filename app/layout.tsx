@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
-import Motion from "./components/Motion";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
@@ -108,12 +107,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <Motion>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <Chatbot />
-        </Motion>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Chatbot />
       </body>
     </html>
   );

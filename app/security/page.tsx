@@ -17,12 +17,12 @@ export default function SecurityPage() {
     <>
       <section className="bg-ink text-white">
         <div className="shell grid gap-12 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-          <Reveal className="lg:col-span-7">
+          <Reveal now className="lg:col-span-7">
             <h1 className="h-page">Security, from the inside</h1>
             <p className="lead mt-8 max-w-[44ch]">I write the code, so I know where it can fail. These are the protections running in products I have shipped, and the skills behind them.</p>
             <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-sun mt-9">Ask for a security review</a>
           </Reveal>
-          <Reveal order={1} className="lg:col-span-5">
+          <Reveal now order={1} className="lg:col-span-5">
             <Image src="/work/cyber-journey.webp" alt="Title card of Day 20 of Bright's Cyber Security Journey: DDoS attack explained" width={1080} height={1080} priority sizes="(min-width: 1024px) 40vw, 100vw" className="h-auto w-full" />
           </Reveal>
         </div>
@@ -71,7 +71,10 @@ export default function SecurityPage() {
             <h3 className="h-item">{certificate.title}</h3>
             <p className="mt-2 font-semibold">{certificate.place}, {certificate.years.toLowerCase()}</p>
             <p className="mt-4 text-lg">{certificate.detail}</p>
-            <Link href="/about" className="link mt-6 inline-block">See my background</Link>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={certificate.url} target="_blank" rel="noopener noreferrer" className="btn-ink">Verify on Coursera</a>
+              <Link href="/about" className="link">See my background</Link>
+            </div>
           </Reveal>
         </div>
       </section>

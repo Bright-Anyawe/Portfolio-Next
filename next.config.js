@@ -4,12 +4,9 @@ const config = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
+    // Every picture is our own, so no outside address may use the optimiser.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [

@@ -167,3 +167,229 @@
     opacity: 1 !important;
   }
 }
+
+/* Entrances. "rise" runs from CSS alone; [data-reveal="wait"] is released by Reveal.tsx. */
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+[data-reveal="wait"],
+[data-reveal="in"] {
+  transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-reveal="wait"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.menu-in {
+  animation: menu-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+}
+.chat-in {
+  animation: chat-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lit-word {
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .menu-in,
+  .chat-in {
+    animation: none;
+  }
+  [data-reveal="wait"],
+  [data-reveal="in"] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}
+@media print {
+  [data-reveal="wait"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cursor spotlight: a pool of light on the card and a brighter one caught by its edge. */
+.spot-card {
+  --x: -999px;
+  --y: -999px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--ink-soft), var(--ink-soft)) padding-box,
+    var(--ink-soft) border-box;
+}
+[data-lit] > .spot-card {
+  background:
+    radial-gradient(340px circle at var(--x) var(--y), rgb(255 210 31 / 0.17), transparent 70%) padding-box,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) padding-box,
+    radial-gradient(420px circle at var(--x) var(--y), var(--sun), transparent 65%) border-box,
+    var(--ink-soft) border-box;
+}
+
+/* 3D tilt cards */
+.tilt-stage {
+  perspective: 1000px;
+}
+.tilt-card {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease;
+}
+.tilt-card[data-tilt] {
+  transition-duration: 120ms, 300ms;
+  box-shadow: 0 24px 50px rgb(11 27 43 / 0.24);
+}
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.34), transparent 55%);
+  transition: opacity 300ms ease;
+}
+.tilt-card[data-tilt]::after {
+  opacity: 1;
+}
+
+/* Name marquee */
+.marquee-row,
+.marquee-half {
+  display: flex;
+  width: max-content;
+}
+.marquee-row {
+  animation: slide 60s linear infinite;
+}
+.marquee-row[data-back] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-row {
+  animation-play-state: paused;
+}
+.marquee-name {
+  padding-right: 3.5rem;
+  color: #5b7186;
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+.marquee-name:hover {
+  color: var(--ink);
+}
+@keyframes slide {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Animated gradient: four soft pools of colour drifting on the compositor. */
+.mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.mesh > i {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--pool), transparent);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.mesh > i:nth-child(1) {
+  --pool: #ffd21f;
+  --to: translate3d(45%, 30%, 0) scale(1.15);
+  left: -25%;
+  top: -20%;
+}
+.mesh > i:nth-child(2) {
+  --pool: #8fc9e8;
+  --to: translate3d(-50%, 25%, 0) scale(0.9);
+  right: -20%;
+  top: -10%;
+  animation-duration: 27s;
+}
+.mesh > i:nth-child(3) {
+  --pool: #ffe98f;
+  --to: translate3d(-40%, -45%, 0) scale(1.2);
+  right: -10%;
+  bottom: -30%;
+  animation-duration: 31s;
+}
+.mesh > i:nth-child(4) {
+  --pool: #a9e0cf;
+  --to: translate3d(55%, -30%, 0) scale(1);
+  left: -15%;
+  bottom: -25%;
+  animation-duration: 25s;
+}
+@keyframes drift {
+  to {
+    transform: var(--to);
+  }
+}
+
+/* Liquid glass */
+.glass-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 400ms ease;
+  box-shadow: 0 14px 34px rgb(11 27 43 / 0.42);
+}
+.glass-middle {
+  -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 94%);
+  mask-image: radial-gradient(closest-side, #000 74%, transparent 94%);
+}
+.glass-shine {
+  border-radius: inherit;
+  background:
+    radial-gradient(40% 26% at 32% 17%, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(34% 18% at 66% 90%, rgb(255 255 255 / 0.4), transparent);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.65), inset 0 0 26px rgb(255 255 255 / 0.45), inset 7px -7px 18px rgb(64 180 255 / 0.32), inset -7px 7px 18px rgb(255 96 170 / 0.26);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-row,
+  .mesh > i {
+    animation: none;
+  }
+  .tilt-card,
+  .tilt-card[data-tilt] {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The particle canvas joins the page only once it is in place, so nothing appears to jump. */
+.particle-canvas {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-state="live"] > .particle-canvas {
+    display: block;
+  }
+}

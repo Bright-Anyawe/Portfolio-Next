@@ -8,7 +8,7 @@ export default function About() {
     <>
       <section className="bg-sky">
         <div className="shell grid gap-10 pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-20">
-          <Reveal className="lg:col-span-7 lg:pb-20">
+          <Reveal now className="lg:col-span-7 lg:pb-20">
             <h1 className="h-page">I build it, then protect it</h1>
             <div className="lead mt-9 max-w-[52ch] space-y-5">
               <p>I am Bright Anyawe, a full-stack developer in Tema, Ghana. As a boy I wanted to know how software and games worked. I kept asking until I could build them.</p>
@@ -20,7 +20,7 @@ export default function About() {
               <Link href="/contact" className="btn bg-white text-ink hover:bg-sun">Contact me</Link>
             </div>
           </Reveal>
-          <Reveal order={1} className="self-end overflow-hidden lg:col-span-5">
+          <Reveal now order={1} className="self-end overflow-hidden lg:col-span-5">
             <Image src="/work/bright-anyawe.webp" alt="Bright Anyawe, arms folded, in a white shirt and dark tie" width={1077} height={1280} priority sizes="(min-width: 1024px) 40vw, 100vw" className="settle h-auto w-full" />
           </Reveal>
         </div>
@@ -68,8 +68,9 @@ export default function About() {
             {education.map((e, i) => (
               <Reveal key={e.title} order={i}>
                 <h3 className="h-item">{e.title}</h3>
-                <p className="mt-3 font-semibold">{e.place}, {e.years.replace("In", "in")}</p>
+                <p className="mt-3 font-semibold">{e.place}, {e.years.replace("Completed", "completed")}</p>
                 <p className="mt-3 text-lg">{e.detail}</p>
+                {e.url && <a href={e.url} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block">Verify on Coursera</a>}
               </Reveal>
             ))}
           </div>
